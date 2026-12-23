@@ -62,7 +62,7 @@ python scripts/build_interleaved_pdf.py
    - PPT 内容、排版与每页演讲词统一维护在 `scripts/build_patent_deck.py` 中的 `SCRIPTS` 列表与 `build()` 函数内；
    - 每次修改后务必顺序运行 `build_patent_deck.py` → `build_interleaved_pdf.py`，确保 **PPT 备注栏、Markdown 讲稿、14 页交替版 PDF** 三者一字不差同步。
 2. **演讲时长与内容约束**：
-   - 汇报总时长要求 **严格控制在 5 分钟以内**（当前约 1,078 字符，正常语速约 4:10–4:35）；
+   - 汇报总时长要求 **严格控制在 5 分钟以内**（当前约 1,510 字符，正常语速约 4:20–4:45）；
    - **不需要**老师 Q&A 环节；
    - 署名固定为 **`Group 30`**，组员 **`曾庆鸿、曾政豪、曾婷、张彬`**，主讲人 **`张彬`**。
 3. **视觉QA要求（给 Agent）**：

@@ -42,13 +42,13 @@ SECTION_NAMES = [
 ]
 
 TIMING_HINTS = [
-    "约 0:20",
+    "约 0:22",
     "约 0:45",
-    "约 0:42",
-    "约 0:50",
-    "约 0:40",
+    "约 0:48",
     "约 0:46",
-    "约 0:10",
+    "约 0:50",
+    "约 0:50",
+    "约 0:09",
 ]
 
 
@@ -59,6 +59,8 @@ def set_font(run, size_pt, bold=False, color=C_TEXT_DARK, name=FONT_CN):
     if color is not None:
         run.font.color.rgb = color
     rPr = run._r.get_or_add_rPr()
+    rPr.set("lang", "zh-CN")
+    rPr.set("altLang", "en-US")
     ea = rPr.find(qn("a:ea"))
     if ea is not None:
         ea.set("typeface", name)
@@ -193,14 +195,16 @@ def build_interleaved_deck(src_pptx: Path, png_dir: Path, out_pptx: Path) -> Non
 
         paragraphs = [ln.strip() for ln in note_txt.splitlines() if ln.strip()]
         n_chars = len(note_txt.replace("\n", ""))
-        if n_chars <= 60:
+        if n_chars <= 80:
             font_sz, l_sp, p_after = 24.0, 1.55, 20
-        elif n_chars <= 135:
-            font_sz, l_sp, p_after = 21.5, 1.55, 20
-        elif n_chars <= 220:
-            font_sz, l_sp, p_after = 21.0, 1.50, 18
+        elif n_chars <= 155:
+            font_sz, l_sp, p_after = 21.5, 1.52, 18
+        elif n_chars <= 235:
+            font_sz, l_sp, p_after = 20.0, 1.48, 16
+        elif n_chars <= 295:
+            font_sz, l_sp, p_after = 19.0, 1.44, 14
         else:
-            font_sz, l_sp, p_after = 19.0, 1.44, 15
+            font_sz, l_sp, p_after = 17.5, 1.40, 12
 
         tb = s_txt.shapes.add_textbox(Inches(0.98), Inches(1.34), Inches(11.45), Inches(5.38))
         tf = tb.text_frame
@@ -216,6 +220,9 @@ def build_interleaved_deck(src_pptx: Path, png_dir: Path, out_pptx: Path) -> Non
             p.alignment = PP_ALIGN.LEFT
             p.line_spacing = l_sp
             p.space_after = Pt(p_after if p_i < len(paragraphs) - 1 else 0)
+            pPr = p._p.get_or_add_pPr()
+            pPr.set("eaLnBrk", "1")
+            pPr.set("hangingPunct", "1")
             r = p.add_run()
             r.text = para_txt
             set_font(r, font_sz, bold=False, color=C_TEXT_DARK)
