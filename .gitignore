@@ -1,0 +1,33 @@
+# Build & temporary outputs
+build/
+__pycache__/
+*.py[cod]
+*.tmp
+*.bak
+
+# Microsoft Office temporary lock files
+~$*.pptx
+~$*.ppt
+~$*.docx
+~$*.xlsx
+~$*.pdf
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / local environments
+.venv/
+venv/
+.vscode/
+.idea/
+
+# Safety guardrails — never commit sensitive personal docs
+*学籍*
+*身份证*
+*验证码*
+*.key
+*.pem
+.env
+.env.*
